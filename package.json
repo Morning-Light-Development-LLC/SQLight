@@ -1,6 +1,6 @@
 {
-  "name": "sqlight",
-  "displayName": "SQLight",
+  "name": "sqlight-viewer",
+  "displayName": "SQLight Viewer",
   "description": "Fast, accessible, theme-native SQLite database viewer and editor with no size limit, encrypted database support (SQLCipher & Multiple Ciphers), CRUD editing, visual relationships, foreign key navigation, and SQL query runner.",
   "version": "0.1.1",
   "publisher": "MorningLightDevelopmentLLC",
