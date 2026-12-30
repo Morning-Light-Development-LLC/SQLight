@@ -1,0 +1,360 @@
+{
+  "name": "sqlight",
+  "displayName": "SQLight",
+  "description": "Fast, accessible, theme-native SQLite database viewer and editor with no size limit, encrypted database support (SQLCipher & Multiple Ciphers), CRUD editing, visual relationships, foreign key navigation, and SQL query runner.",
+  "version": "0.1.0",
+  "publisher": "MorningLightDevelopmentLLC",
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#121a2e",
+    "theme": "dark"
+  },
+  "author": {
+    "name": "Morning Light Development LLC",
+    "url": "https://github.com/Morning-Light-Development-LLC"
+  },
+  "license": "AGPL-3.0-or-later",
+  "homepage": "https://github.com/Morning-Light-Development-LLC/SQLight#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Morning-Light-Development-LLC/SQLight.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Morning-Light-Development-LLC/SQLight/issues"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "In untrusted workspaces, SQLight opens databases in read-only mode, disables auto-commit and automatic Keychain unlock, and blocks .sql file execution until the workspace is trusted."
+    }
+  },
+  "categories": [
+    "Data Science",
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "sqlite",
+    "sqlite3",
+    "sqlcipher",
+    "database",
+    "encrypted",
+    "er-diagram",
+    "sql",
+    "crud",
+    "viewer",
+    "accessibility"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onCustomEditor:sqlight.databaseEditor",
+    "onView:sqlight.explorer",
+    "onLanguage:sql",
+    "onLanguage:sqlite"
+  ],
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "sqlight.databaseEditor",
+        "displayName": "SQLight Database Viewer",
+        "selector": [
+          {
+            "filenamePattern": "*.sqlite"
+          },
+          {
+            "filenamePattern": "*.sqlite3"
+          },
+          {
+            "filenamePattern": "*.db"
+          },
+          {
+            "filenamePattern": "*.db3"
+          },
+          {
+            "filenamePattern": "*.s3db"
+          },
+          {
+            "filenamePattern": "*.sl3"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "sqlight",
+          "title": "SQLight",
+          "icon": "media/icons/database-activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "sqlight": [
+        {
+          "id": "sqlight.explorer",
+          "name": "Databases",
+          "contextualTitle": "SQLight Databases"
+        }
+      ]
+    },
+    "languages": [
+      {
+        "id": "sqlite",
+        "aliases": [
+          "SQLite",
+          "sqlite"
+        ],
+        "extensions": [
+          ".sqlite.sql",
+          ".sqlite3.sql"
+        ],
+        "configuration": "./syntaxes/sqlite-language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "sqlite",
+        "scopeName": "source.sql.sqlite",
+        "path": "./syntaxes/sqlite.tmLanguage.json"
+      },
+      {
+        "language": "sql",
+        "scopeName": "source.sql.sqlite",
+        "path": "./syntaxes/sqlite.tmLanguage.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "sqlight.openDatabase",
+        "title": "Open SQLite Database",
+        "category": "SQLight",
+        "icon": "$(folder-opened)"
+      },
+      {
+        "command": "sqlight.refreshExplorer",
+        "title": "Refresh",
+        "category": "SQLight",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "sqlight.openTable",
+        "title": "Open Table",
+        "category": "SQLight"
+      },
+      {
+        "command": "sqlight.openErDiagram",
+        "title": "Show Relationship Diagram",
+        "category": "SQLight",
+        "icon": "$(type-hierarchy)"
+      },
+      {
+        "command": "sqlight.openSqlConsole",
+        "title": "New SQL Query Console",
+        "category": "SQLight",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "sqlight.closeDatabase",
+        "title": "Close Database",
+        "category": "SQLight",
+        "icon": "$(close)"
+      },
+      {
+        "command": "sqlight.forgetPassphrase",
+        "title": "Forget Saved Passphrase",
+        "category": "SQLight",
+        "icon": "$(key)"
+      },
+      {
+        "command": "sqlight.selectActiveDatabase",
+        "title": "Select Active Database for SQL Queries",
+        "category": "SQLight"
+      },
+      {
+        "command": "sqlight.runSqlFile",
+        "title": "Run SQL File against Active Database",
+        "category": "SQLight",
+        "icon": "$(play)"
+      },
+      {
+        "command": "sqlight.runSqlSelection",
+        "title": "Run Selected SQL against Active Database",
+        "category": "SQLight",
+        "icon": "$(run-above)"
+      },
+      {
+        "command": "sqlight.copyIdentifier",
+        "title": "Copy Name",
+        "category": "SQLight"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "sqlight.openDatabase",
+          "when": "view == sqlight.explorer",
+          "group": "navigation"
+        },
+        {
+          "command": "sqlight.refreshExplorer",
+          "when": "view == sqlight.explorer",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "sqlight.openErDiagram",
+          "when": "view == sqlight.explorer && viewItem == database",
+          "group": "inline@1"
+        },
+        {
+          "command": "sqlight.openSqlConsole",
+          "when": "view == sqlight.explorer && viewItem == database",
+          "group": "inline@2"
+        },
+        {
+          "command": "sqlight.forgetPassphrase",
+          "when": "view == sqlight.explorer && viewItem == database",
+          "group": "sqlight@1"
+        },
+        {
+          "command": "sqlight.closeDatabase",
+          "when": "view == sqlight.explorer && viewItem == database",
+          "group": "sqlight@2"
+        },
+        {
+          "command": "sqlight.openTable",
+          "when": "view == sqlight.explorer && (viewItem == table || viewItem == view)",
+          "group": "inline@1"
+        },
+        {
+          "command": "sqlight.copyIdentifier",
+          "when": "view == sqlight.explorer && (viewItem == table || viewItem == view || viewItem == column)",
+          "group": "sqlight@1"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "sqlight.runSqlFile",
+          "when": "resourceLangId == sql || resourceLangId == sqlite",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "sqlight.runSqlSelection",
+          "when": "(resourceLangId == sql || resourceLangId == sqlite) && editorHasSelection",
+          "group": "sqlight@1"
+        },
+        {
+          "command": "sqlight.runSqlFile",
+          "when": "resourceLangId == sql || resourceLangId == sqlite",
+          "group": "sqlight@2"
+        },
+        {
+          "command": "sqlight.selectActiveDatabase",
+          "when": "resourceLangId == sql || resourceLangId == sqlite",
+          "group": "sqlight@3"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "SQLight",
+      "properties": {
+        "sqlight.defaultPageSize": {
+          "type": "integer",
+          "default": 100,
+          "minimum": 10,
+          "maximum": 5000,
+          "description": "Default number of records fetched per page when browsing a table."
+        },
+        "sqlight.maxQueryRows": {
+          "type": "integer",
+          "default": 1000,
+          "minimum": 50,
+          "maximum": 50000,
+          "scope": "application",
+          "description": "Maximum number of rows returned per page for ad-hoc SQL queries."
+        },
+        "sqlight.enableForeignKeysByDefault": {
+          "type": "boolean",
+          "default": true,
+          "scope": "application",
+          "description": "Enable PRAGMA foreign_keys = ON by default when opening databases."
+        },
+        "sqlight.autoCommitByDefault": {
+          "type": "boolean",
+          "default": false,
+          "scope": "application",
+          "description": "When enabled, cell edits, row inserts, and row deletes commit immediately instead of staging changes for review."
+        },
+        "sqlight.cacheSizeMB": {
+          "type": "integer",
+          "default": 64,
+          "minimum": 8,
+          "maximum": 1024,
+          "scope": "application",
+          "description": "Maximum SQLite page cache size in megabytes per open database connection."
+        },
+        "sqlight.csvNeutralizeFormulas": {
+          "type": "boolean",
+          "default": true,
+          "scope": "application",
+          "description": "Neutralize spreadsheet formula triggers (=, @, tab, CR, and non-numeric +/-) when exporting CSV files to prevent CSV formula injection."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "npm run build:extension && npm run build:webview",
+    "build:extension": "node esbuild.config.mjs",
+    "build:webview": "vite build",
+    "watch:extension": "node esbuild.config.mjs --watch",
+    "watch:webview": "vite build --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.webview.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "extract:icons": "node scripts/extract-material-icons.mjs",
+    "verify:prebuilds": "node scripts/verify-native-prebuilds.mjs",
+    "vscode:prepublish": "npm run build"
+  },
+  "dependencies": {
+    "better-sqlite3-multiple-ciphers": "^13.2.0"
+  },
+  "devDependencies": {
+    "@codemirror/autocomplete": "^6.20.4",
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-sql": "^6.10.0",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.5",
+    "@dagrejs/dagre": "^3.1.5",
+    "@lezer/highlight": "^1.2.5",
+    "@material-symbols/svg-400": "^0.51.0",
+    "@tanstack/react-virtual": "^3.15.4",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@types/vscode": "^1.90.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.8.3",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "allowScripts": {
+    "better-sqlite3-multiple-ciphers@13.2.0": true,
+    "esbuild@0.28.2": true,
+    "fsevents": false
+  }
+}

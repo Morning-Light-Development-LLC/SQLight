@@ -1,0 +1,103 @@
+name: Bug Report
+description: Report a bug or unexpected behavior in SQLight.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug in **SQLight**!
+        **Security Reminder:** Never include real encryption passphrases, raw hex keys, or confidential database files in a public issue. For security vulnerabilities, please use [Private Vulnerability Reporting](https://github.com/Morning-Light-Development-LLC/SQLight/security/advisories/new).
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: A clear and concise summary of what went wrong.
+      placeholder: Describe the issue you encountered...
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: Exact steps to reproduce the issue.
+      placeholder: |
+        1. Open a SQLite database file...
+        2. Click on table '...'
+        3. Perform action '...'
+        4. Observe error '...'
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs. Actual Behavior
+      description: What you expected to happen versus what actually happened.
+    validations:
+      required: true
+
+  - type: input
+    id: sqlight_version
+    attributes:
+      label: SQLight Version
+      placeholder: e.g. 0.1.0
+    validations:
+      required: true
+
+  - type: input
+    id: vscode_version
+    attributes:
+      label: VS Code Version
+      placeholder: e.g. 1.151.1
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - macOS (Apple Silicon / arm64)
+        - macOS (Intel / x64)
+        - Windows (x64)
+        - Windows (arm64)
+        - Linux (x64)
+        - Linux (arm64)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: encryption
+    attributes:
+      label: Database Encryption Cipher
+      options:
+        - Unencrypted (standard SQLite)
+        - SQLCipher v4
+        - SQLCipher v3 / v2 / v1
+        - ChaCha20-Poly1305
+        - AES-128 / AES-256 CBC (wxSQLite3)
+        - Ascon-128
+        - RC4
+        - Custom Cipher Pragmas
+    validations:
+      required: true
+
+  - type: input
+    id: db_size
+    attributes:
+      label: Approximate Database Size
+      placeholder: e.g. 25 MB, 4.2 GB
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant Logs or Screenshots (Sanitized)
+      description: Paste any sanitized error messages from VS Code Output / Developer Tools (no secrets or private data).
+      render: text
+    validations:
+      required: false

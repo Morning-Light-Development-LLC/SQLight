@@ -1,0 +1,145 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "SQLite",
+  "scopeName": "source.sql.sqlite",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#blob-literals" },
+    { "include": "#quoted-identifiers" },
+    { "include": "#parameters" },
+    { "include": "#numbers" },
+    { "include": "#keywords" },
+    { "include": "#types" },
+    { "include": "#functions" },
+    { "include": "#operators" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-dash.sql.sqlite",
+          "match": "--.*$"
+        },
+        {
+          "name": "comment.block.sql.sqlite",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+    "blob-literals": {
+      "patterns": [
+        {
+          "name": "constant.other.blob.sql.sqlite",
+          "match": "(?i)\\bX'[0-9a-fA-F]*'"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.single.sql.sqlite",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            {
+              "name": "constant.character.escape.sql.sqlite",
+              "match": "''"
+            }
+          ]
+        }
+      ]
+    },
+    "quoted-identifiers": {
+      "patterns": [
+        {
+          "name": "variable.other.quoted.double.sql.sqlite",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.sql.sqlite",
+              "match": "\"\""
+            }
+          ]
+        },
+        {
+          "name": "variable.other.quoted.backtick.sql.sqlite",
+          "begin": "`",
+          "end": "`",
+          "patterns": [
+            {
+              "name": "constant.character.escape.sql.sqlite",
+              "match": "``"
+            }
+          ]
+        },
+        {
+          "name": "variable.other.quoted.bracket.sql.sqlite",
+          "match": "\\[[^\\]]+\\]"
+        }
+      ]
+    },
+    "parameters": {
+      "patterns": [
+        {
+          "name": "variable.parameter.sql.sqlite",
+          "match": "(\\?[0-9]*|[:@$][A-Za-z_][A-Za-z0-9_]*)"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.hex.sql.sqlite",
+          "match": "\\b0[xX][0-9a-fA-F]+\\b"
+        },
+        {
+          "name": "constant.numeric.float.sql.sqlite",
+          "match": "\\b[0-9]+\\.[0-9]+([eE][+-]?[0-9]+)?\\b"
+        },
+        {
+          "name": "constant.numeric.integer.sql.sqlite",
+          "match": "\\b[0-9]+([eE][+-]?[0-9]+)?\\b"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "constant.language.sql.sqlite",
+          "match": "(?i)\\b(NULL|TRUE|FALSE|CURRENT_DATE|CURRENT_TIME|CURRENT_TIMESTAMP)\\b"
+        },
+        {
+          "name": "keyword.other.DML.sql.sqlite",
+          "match": "(?i)\\b(ABORT|ACTION|ADD|AFTER|ALL|ALTER|ALWAYS|ANALYZE|AND|AS|ASC|ATTACH|AUTOINCREMENT|BEFORE|BEGIN|BETWEEN|BY|CASCADE|CASE|CAST|CHECK|COLLATE|COLUMN|COMMIT|CONFLICT|CONSTRAINT|CREATE|CROSS|CURRENT|DATABASE|DEFAULT|DEFERRABLE|DEFERRED|DELETE|DESC|DETACH|DISTINCT|DO|DROP|EACH|ELSE|END|ESCAPE|EXCEPT|EXCLUDE|EXCLUSIVE|EXISTS|EXPLAIN|FAIL|FILTER|FIRST|FOLLOWING|FOR|FOREIGN|FROM|FULL|GENERATED|GLOB|GROUP|GROUPS|HAVING|IF|IGNORE|IMMEDIATE|IN|INDEX|INDEXED|INITIALLY|INNER|INSERT|INSTEAD|INTERSECT|INTO|IS|ISNULL|JOIN|KEY|LAST|LEFT|LIKE|LIMIT|MATCH|MATERIALIZED|NATURAL|NO|NOT|NOTHING|NOTNULL|NULLS|OF|OFFSET|ON|OR|ORDER|OTHERS|OUTER|OVER|PARTITION|PLAN|PRAGMA|PRECEDING|PRIMARY|QUERY|RAISE|RANGE|RECURSIVE|REFERENCES|REGEXP|REINDEX|RELEASE|RENAME|REPLACE|RESTRICT|RETURNING|RIGHT|ROLLBACK|ROW|ROWS|SAVEPOINT|SELECT|SET|STORED|STRICT|TABLE|TEMP|TEMPORARY|THEN|TIES|TO|TRANSACTION|TRIGGER|UNBOUNDED|UNION|UNIQUE|UPDATE|USING|VACUUM|VALUES|VIEW|VIRTUAL|WHEN|WHERE|WINDOW|WITH|WITHOUT)\\b"
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "name": "storage.type.sql.sqlite",
+          "match": "(?i)\\b(INTEGER|INT|TINYINT|SMALLINT|MEDIUMINT|BIGINT|UNSIGNED|INT2|INT8|TEXT|CLOB|VARCHAR|NVARCHAR|CHARACTER|VARYING|NCHAR|NATIVE|BLOB|REAL|DOUBLE|FLOAT|NUMERIC|DECIMAL|BOOLEAN|DATE|DATETIME|ANY)\\b"
+        }
+      ]
+    },
+    "functions": {
+      "patterns": [
+        {
+          "name": "support.function.sql.sqlite",
+          "match": "(?i)\\b(ABS|AVG|CHANGES|CHAR|COALESCE|CONCAT|CONCAT_WS|COUNT|FORMAT|GLOB|GROUP_CONCAT|HEX|IFNULL|IIF|INSTR|JSON|JSON_ARRAY|JSON_ARRAY_LENGTH|JSON_ERROR_POSITION|JSON_EXTRACT|JSON_GROUP_ARRAY|JSON_GROUP_OBJECT|JSON_INSERT|JSON_OBJECT|JSON_PATCH|JSON_QUOTE|JSON_REMOVE|JSON_REPLACE|JSON_SET|JSON_TYPE|JSON_VALID|LAST_INSERT_ROWID|LENGTH|LIKELIHOOD|LIKELY|LOAD_EXTENSION|LOWER|LTRIM|MAX|MIN|NULLIF|OCTET_LENGTH|PRINTF|QUOTE|RANDOM|RANDOMBLOB|REPLACE|ROUND|RTRIM|SIGN|SOUNDEX|SQLITE_COMPILEOPTION_GET|SQLITE_COMPILEOPTION_USED|SQLITE_OFFSET|SQLITE_SOURCE_ID|SQLITE_VERSION|STRING_AGG|SUBSTR|SUBSTRING|SUM|TOTAL|TOTAL_CHANGES|TRIM|TYPEOF|UNHEX|UNICODE|UNLIKELY|UPPER|ZEROBLOB|DATE|TIME|DATETIME|JULIANDAY|UNIXEPOCH|STRFTIME|TIMEDIFF|ROW_NUMBER|RANK|DENSE_RANK|PERCENT_RANK|CUME_DIST|NTILE|LAG|LEAD|FIRST_VALUE|LAST_VALUE|NTH_VALUE)\\s*(?=\\()"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.sql.sqlite",
+          "match": "(\\|\\||->>|->|!=|<>|<=|>=|==|=|<|>|\\+|-|\\*|/|%|&|\\||~|<<|>>)"
+        }
+      ]
+    }
+  }
+}

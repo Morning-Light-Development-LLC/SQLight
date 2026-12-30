@@ -1,0 +1,50 @@
+name: Feature Request
+description: Suggest a new feature or enhancement for SQLight.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve **SQLight**! Please share enough context so we can understand the workflow and design trade-offs.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: What problem or workflow friction does this feature address?
+      placeholder: I'm trying to... and currently it's difficult because...
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+      description: Describe how you envision this feature working inside VS Code.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered
+      description: Any workarounds or alternative designs you considered.
+    validations:
+      required: false
+
+  - type: textarea
+    id: considerations
+    attributes:
+      label: Large Database, Encryption, Theme, or Accessibility Considerations
+      description: Note any expectations for multi-GB databases, encrypted files, keyboard navigation, screen readers, or VS Code themes.
+    validations:
+      required: false
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional Context
+      description: Mockups, examples, or references that help explain the request.
+    validations:
+      required: false
