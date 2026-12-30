@@ -23,6 +23,42 @@
 
 ---
 
+## Screenshots
+
+### Data Browser, Per-Column Filters & Clickable Foreign Keys
+Browse arbitrarily large tables with virtual scrolling, per-column header filters, Material Symbols filled Primary Key & outlined Foreign Key icons, and clickable foreign key navigation.
+
+![SQLight Data tab showing tables, views, filled primary key and outlined foreign key Material Symbols icons, per-column header filters, and clickable foreign key links](docs/screenshots/sample-store-data-tab.png)
+
+### Related Record Drawer (Foreign Key Navigation)
+Click any foreign key cell (or press `F12`) to inspect the referenced record in a slide-over drawer with chained breadcrumb navigation across nested foreign keys and one-click **Open in Table View**.
+
+![SQLight Data tab on a 100,000-row order_items table with the Related Record drawer open for products(1025), showing nested clickable category_id foreign key and Open in products Table View button](docs/screenshots/sample-store-data-tab-related-record.png)
+
+### Visual Relationships (ER Diagram)
+Explore table relationships with an interactive, auto-laid-out Entity-Relationship diagram featuring directional crow's-foot connectors, pan/zoom, and a keyboard-accessible list view.
+
+![SQLight Relationships tab showing an interactive 8-table ER diagram with directional foreign key connectors and PK/FK key icons](docs/screenshots/sample-store-relationships-tab.png)
+
+### Table Schema, Indexes & Definition SQL
+Inspect fields, data types, nullability, defaults, foreign key targets, indexes, and the table's `CREATE TABLE` DDL.
+
+![SQLight Schema tab showing columns, data types, key icons, foreign key references, indexes, and CREATE TABLE SQL](docs/screenshots/sample-store-schema-tab.png)
+
+### Embedded SQLite Query Console
+Write and execute SQLite queries with VS Code-themed syntax highlighting, live schema-aware autocomplete, query history, `EXPLAIN QUERY PLAN`, and CSV/JSON export.
+
+![SQLight SQL Query tab running a multi-table join across 40,000 orders in 34ms with syntax highlighting and tabular results](docs/screenshots/sample-store-sql-query-tab.png)
+
+### Encrypted Databases (SQLCipher & Multiple Ciphers)
+Automatically detects encrypted SQLite files and unlocks them on demand with multi-cipher support, raw hex keys, advanced cipher pragmas, and optional OS Keychain persistence.
+
+![SQLight Unlock Encrypted Database dialog with cipher selector, passphrase input, raw hex key option, and OS Keychain toggle](docs/screenshots/sample-encrypted-unlock-dialog.png)
+
+![SQLight Data tab viewing an unlocked SQLCipher v4 encrypted database with the Encrypted badge](docs/screenshots/sample-encrypted-data-tab.png)
+
+---
+
 ## Features
 
 - **No Database Size Limit & Process Isolation**: Uses native disk-backed page I/O (`better-sqlite3-multiple-ciphers` via Node-API in a dedicated OS-isolated child process with minimal environment) with bounded page cache (`PRAGMA cache_size`), server-side pagination, SQL-level large `TEXT`/`BLOB` preview truncation, 1 MB-capped inline cell inspection with chunked **Save Cell to File…**, and streaming `Save As` backup. Never buffers entire `.sqlite` files into RAM.
@@ -69,6 +105,7 @@ sqlight/
 ├── vite.config.mts               # Webview UI bundler
 ├── vitest.config.mts             # Vitest test runner configuration
 ├── .github/                      # Issue/PR templates & GitHub Actions CI
+├── docs/screenshots/             # README & Marketplace screenshots
 ├── scripts/
 │   └── extract-material-icons.mjs
 ├── media/icons/                  # Bundled Material Symbols SVGs (light/dark)
